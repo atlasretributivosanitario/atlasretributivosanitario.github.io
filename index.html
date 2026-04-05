@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atlas retributivo sanitario | Costes salariales del personal sanitario en España</title>
+    <meta
+      name="description"
+      content="Consulta salarios y costes salariales del personal sanitario público en España por comunidad autónoma, año y categoría. Recurso útil para modelos económicos, evaluación económica y planificación sanitaria."
+    >
+    <meta
+      name="keywords"
+      content="costes salariales sanitarios, salarios sanitarios España, retribuciones sanitarias, modelos económicos sanitarios, evaluación económica sanitaria, personal sanitario comunidades autónomas"
+    >
+    <meta name="author" content="Daniel Pérez-Troncoso">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <meta name="theme-color" content="#10233a">
+    <link rel="canonical" href="https://atlasretributivosanitario.github.io/">
+    <link rel="alternate" hreflang="es-ES" href="https://atlasretributivosanitario.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Atlas retributivo sanitario">
+    <meta property="og:title" content="Atlas retributivo sanitario | Costes salariales sanitarios en España">
+    <meta
+      property="og:description"
+      content="Consulta salarios y costes salariales del personal sanitario público por comunidad autónoma, año y categoría."
+    >
+    <meta property="og:url" content="https://atlasretributivosanitario.github.io/">
+    <meta property="og:image" content="https://atlasretributivosanitario.github.io/og-card.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Atlas retributivo sanitario | Costes salariales sanitarios en España">
+    <meta
+      name="twitter:description"
+      content="Salarios y costes salariales del personal sanitario en España para análisis, comparación territorial y modelos económicos."
+    >
+    <meta name="twitter:image" content="https://atlasretributivosanitario.github.io/og-card.svg">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./vendor/leaflet.css">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Atlas retributivo sanitario",
+            "url": "https://atlasretributivosanitario.github.io/",
+            "inLanguage": "es",
+            "author": {
+              "@type": "Person",
+              "name": "Daniel Pérez-Troncoso",
+              "url": "https://danielpereztr.github.io"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "name": "Atlas retributivo sanitario",
+            "description": "Comparación territorial de salarios y costes salariales del personal sanitario público en España por comunidad autónoma, año y categoría.",
+            "url": "https://atlasretributivosanitario.github.io/",
+            "creator": {
+              "@type": "Person",
+              "name": "Daniel Pérez-Troncoso",
+              "url": "https://danielpereztr.github.io"
+            },
+            "keywords": [
+              "costes salariales sanitarios",
+              "salarios sanitarios",
+              "retribuciones sanitarias",
+              "modelos económicos",
+              "evaluación económica"
+            ],
+            "inLanguage": "es"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero" id="top">
+        <div class="hero__grain"></div>
+        <div class="shell hero__shell">
+          <div class="topbar">
+            <a class="brand" href="#top" aria-label="Ir al inicio del atlas">
+              <span class="brand__mark">ARS</span>
+              <span class="brand__text">
+                <strong>Atlas retributivo sanitario</strong>
+                <small>Lectura territorial del empleo sanitario público</small>
+              </span>
+            </a>
+            <div class="topbar__actions">
+              <a class="button button--ghost" href="./metodologia.html">Metodología</a>
+              <a class="button button--solid" href="./proyecto.html">Proyecto</a>
+            </div>
+          </div>
+
+          <div class="hero__grid">
+            <div class="hero__copy" data-reveal>
+              <p class="eyebrow">Retribuciones sanitarias armonizadas</p>
+              <h1>Una lectura territorial, comparable y trazable del coste salarial sanitario público en España.</h1>
+              <p class="hero__lede">
+                Explora salarios anuales de referencia, componentes retributivos y cobertura documental
+                por comunidad autónoma, año y categoría profesional.
+              </p>
+              <div class="hero__cta">
+                <a class="button button--solid" href="#explorar">Explorar el atlas</a>
+                <a class="button button--ghost" href="./metodologia.html">Cómo se construyó</a>
+              </div>
+            </div>
+
+            <div class="hero__figure" aria-hidden="true" data-reveal>
+              <div class="hero-orbit">
+                <div class="hero-orbit__ring hero-orbit__ring--outer"></div>
+                <div class="hero-orbit__ring hero-orbit__ring--mid"></div>
+                <div class="hero-orbit__ring hero-orbit__ring--inner"></div>
+                <div class="hero-orbit__core">
+                  <span class="hero-orbit__caption">Salario anual de referencia</span>
+                  <strong id="heroMedian">—</strong>
+                  <small class="hero-orbit__subcaption">Mediana del último año visible</small>
+                </div>
+                <div class="hero-orbit__tag hero-orbit__tag--a" id="heroRows">— observaciones</div>
+                <div class="hero-orbit__tag hero-orbit__tag--b" id="heroCommunities">— CCAA</div>
+                <div class="hero-orbit__tag hero-orbit__tag--c" id="heroCategories">— categorías</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__ledger" id="heroLedger" data-reveal></div>
+        </div>
+      </header>
+
+      <main>
+        <section class="control-strip" id="explorar">
+          <div class="shell control-strip__shell">
+            <div class="control-strip__copy">
+              <p class="eyebrow eyebrow--dark">Explorador</p>
+              <h2>Compara una categoría a la vez y abre el detalle de cada comunidad.</h2>
+            </div>
+            <form class="filters" id="filtersForm">
+              <label class="field">
+                <span>Año</span>
+                <select id="yearSelect" name="year"></select>
+              </label>
+              <label class="field">
+                <span>Categoría</span>
+                <select id="categorySelect" name="category"></select>
+              </label>
+              <label class="field">
+                <span>Métrica</span>
+                <select id="metricSelect" name="metric"></select>
+              </label>
+            </form>
+          </div>
+        </section>
+
+        <section class="shell workspace">
+          <div class="workspace__main" data-reveal>
+            <div class="section-head">
+              <div>
+                <p class="eyebrow eyebrow--dark">Mapa territorial</p>
+                <h3 id="mapTitle">Comparativa territorial</h3>
+              </div>
+              <p class="section-head__note" id="mapSubtitle"></p>
+            </div>
+
+            <div class="territory">
+              <div class="territory__panel">
+                <div class="territory__main">
+                  <div class="territory__canvas" id="territoryCanvas"></div>
+                  <div class="territory__mini">
+                    <span class="territory__mini-label">Canarias</span>
+                    <div class="territory__mini-map" id="territoryCanarias"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="legend" id="legend" aria-live="polite"></div>
+              <p class="territory__helper">Pasa el ratón o haz clic sobre una comunidad para fijarla en el panel de detalle.</p>
+              <p class="map-attribution">
+                Cartografía base: GISCO / Eurostat (NUTS 2024, nivel 2). Fondo cartográfico: OpenStreetMap y CARTO.
+                La comparación principal prioriza importes anuales comparables y deja aparte la variable explícita cuando la fuente la publica separada.
+              </p>
+            </div>
+          </div>
+
+          <aside class="workspace__aside" data-reveal>
+            <div class="section-head section-head--compact">
+              <div>
+                <p class="eyebrow eyebrow--dark">Resumen útil</p>
+                <h3>Lectura rápida</h3>
+              </div>
+            </div>
+            <div class="stats-grid" id="statsGrid"></div>
+            <div class="selection-card" id="selectionCard"></div>
+          </aside>
+        </section>
+
+        <section class="shell analysis">
+          <div class="analysis__ranking" data-reveal>
+            <div class="section-head section-head--compact">
+              <div>
+                <p class="eyebrow eyebrow--dark">Ranking</p>
+                <h3>Orden por comunidad</h3>
+              </div>
+              <p class="section-head__note">Haz clic en una observación o en el mapa para fijar la comunidad en el panel de detalle.</p>
+            </div>
+            <div class="ranking-list" id="rankingList"></div>
+          </div>
+
+          <div class="analysis__distribution" data-reveal>
+            <div class="section-head section-head--compact">
+              <div>
+                <p class="eyebrow eyebrow--dark">Distribución</p>
+                <h3>Media, mediana y dispersión</h3>
+              </div>
+            </div>
+            <div class="distribution-strip" id="distributionStrip"></div>
+            <div class="distribution-grid" id="distributionGrid"></div>
+            <div class="coverage-panel" id="coveragePanel"></div>
+          </div>
+        </section>
+
+        <section class="shell breakdown" data-reveal>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow eyebrow--dark">Estructura salarial</p>
+              <h3 id="breakdownTitle">Detalle retributivo</h3>
+            </div>
+            <p class="section-head__note">
+              Cuando el nivel de desglose no es suficiente, la web prioriza la cifra agregada y lo indica de forma explícita.
+            </p>
+          </div>
+          <div class="breakdown__grid">
+            <div class="breakdown__viz" id="breakdownViz"></div>
+            <div class="breakdown__meta" id="breakdownMeta"></div>
+          </div>
+        </section>
+
+        <section class="shell table-section" id="tabla" data-reveal>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow eyebrow--dark">Tabla operativa</p>
+              <h3>Vista para consulta</h3>
+            </div>
+            <p class="section-head__note">
+              La tabla sigue la comunidad seleccionada o abre todo el año visible. El atlas es la interfaz pública de consulta.
+            </p>
+          </div>
+
+          <div class="table-toolbar">
+            <div class="scope-toggle" role="group" aria-label="Alcance de la tabla">
+              <button class="scope-toggle__button is-active" id="scopeCommunity" type="button">Comunidad seleccionada</button>
+              <button class="scope-toggle__button" id="scopeYear" type="button">Todo el año</button>
+            </div>
+            <label class="search-field">
+              <span class="search-field__label">Buscar</span>
+              <input id="tableSearch" type="search" placeholder="Comunidad, categoría o puesto">
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Comunidad</th>
+                  <th>Año</th>
+                  <th>Categoría</th>
+                  <th>Importe principal</th>
+                  <th>Cobertura</th>
+                  <th>Desglose</th>
+                  <th>Fuente</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="shell citation-strip" data-reveal>
+          <div class="citation-strip__inner">
+            <div>
+              <p class="eyebrow eyebrow--dark">Citación</p>
+              <h2>Cómo citar esta web</h2>
+              <p>
+                Si necesitas referenciar el atlas en un trabajo, aquí tienes formatos listos para usar y archivos de cita descargables.
+              </p>
+            </div>
+            <div class="citation-strip__actions">
+              <a class="button button--solid" href="./citar.html">Ver formatos de cita</a>
+              <a class="button button--ghost-dark" href="./cita.ris" download>Descargar RIS</a>
+              <a class="button button--ghost-dark" href="./cita.enw" download>Descargar EndNote</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <div class="shell page-footer__shell">
+          <div class="page-footer__copy">
+            <strong>Sobre este proyecto</strong>
+            <p>
+              Proyecto desarrollado por Daniel Pérez-Troncoso, con apoyo de ChatGPT Codex 5.4
+              para la extracción estructurada de datos retributivos autonómicos y la construcción de esta web.
+            </p>
+            <p>
+              Autor:
+              <a class="footer-link" href="https://danielpereztr.github.io" target="_blank" rel="noreferrer">Daniel Pérez-Troncoso</a>
+            </p>
+          </div>
+          <nav class="page-footer__nav" aria-label="Enlaces del proyecto">
+            <a class="footer-link" href="./proyecto.html">Qué es este proyecto</a>
+            <a class="footer-link" href="./metodologia.html">Metodología y fuentes</a>
+            <a class="footer-link" href="./citar.html">Cómo citar</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <div class="empty-state">
+        <strong>Sin datos comparables con los filtros actuales.</strong>
+        <p>Prueba con otra métrica o vuelve a la retribución anual de referencia.</p>
+      </div>
+    </template>
+
+    <script src="./vendor/leaflet.js" defer></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
